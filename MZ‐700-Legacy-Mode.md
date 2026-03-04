@@ -33,7 +33,7 @@ Switching to MZ-700 mode will change several I/O port register mappings.
 
 MZ-700 mode changes how Bank Switching works.
 
-## **Output Port Bank Control**
+## **Output Port Bank Switches**
 
 | Output Port | Function |
 | :--- | :--- |
@@ -45,7 +45,7 @@ MZ-700 mode changes how Bank Switching works.
 | **0xE5** | EXROM |
 | **0xE6** | EXROM |
 
-## **Input Port Bank State**
+## **Input Port Bank Switches**
 
 | Input Port | Function |
 | :--- | :--- |
