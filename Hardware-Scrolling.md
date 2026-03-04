@@ -23,7 +23,7 @@ The MZ-800 has 5 scroll control registers at I/O port `0xCF`:
 | :--- | :--- | :--- | ---: |
 | SOF_LO | `0x01CF` | Scroll Offset (low byte) | 8 bits |
 | SOF_HI | `0x02CF` | Scroll Offset (high byte) | 2 bits |
-| SW | `0x03CF` | Scroll Width | 8 bits |
+| SW | `0x03CF` | Scroll Width | 7 bits |
 | SSA | `0x04CF` | Scroll Start Address | 7 bits |
 | SEA | `0x05CF` | Scroll End Address  | 7 bits |
 
