@@ -16,8 +16,10 @@
 # Undocumented modes
 ## 320 x 200
 (Optional 16k Video RAM Expansion required)
+
 This mode isn't really usable for anything.
 
 ## 640 x 200
 (Optional 16k Video RAM Expansion required)
+
 This mode allows 2-bit packed pixels basically.
