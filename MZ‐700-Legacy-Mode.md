@@ -67,7 +67,7 @@ MZ-700 display mode is character using 40 × 25 character cells. MZ-800 natively
 
 Each screen cell uses one character byte and one color/attribute byte.
 
-Color/attribute byte usage:
+Color attribute:
 | Bit | Use |
 | :--- | :--- |
 | D7 | Used to activate the 2nd character set, PCG |
