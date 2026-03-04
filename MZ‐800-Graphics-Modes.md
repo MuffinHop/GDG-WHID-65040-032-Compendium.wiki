@@ -7,8 +7,5 @@
 ## 640 x 200 - 4 color mode
 
 ## Undocumented modes
-### 320 x 200
-This mode isn't really usable for anything.
-
-### 640 x 200
-This mode allows 2-bit packed pixels basically.
+1. 320 x 200 Broken - This mode isn't really usable for anything.
+2. 640 x 200 Packed pixels - This mode allows 2-bit packed pixels.
