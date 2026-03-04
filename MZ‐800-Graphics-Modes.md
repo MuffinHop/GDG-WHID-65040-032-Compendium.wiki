@@ -1,17 +1,10 @@
+# Standard Video Modes - 16 k modes
+## 320 x 200 - 4 color mode 
+## 640 x 200 - 2 color mode
 
-# 320 x 200
-## 4 color mode 
-
-## 16 color mode 
-(Optional 16k Video RAM Expansion required)
-
-
-# 640 x 200
-## 2 color mode
-
-## 4 color mode
-(Optional 16k Video RAM Expansion required)
-
+# Video Memory Expanded Modes - 32 k modes
+## 320 x 200 - 16 color mode 
+## 640 x 200 - 4 color mode
 
 # Undocumented modes
 ## 320 x 200
