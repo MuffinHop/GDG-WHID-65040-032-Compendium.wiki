@@ -6,15 +6,6 @@ Switching to MZ-700 mode will change several I/O port register mappings.
 
 ---
 
-## **Video Generator**
-
-| Function | MZ-800 Mode | MZ-700 Mode | Notes |
-| :--- | :--- | :--- | :--- |
-| **CTC Gate** | `OUT 0xE008` | `OUT 0xE008` | I/O Port timing sync (PAL 50 Hz vs NTSC 60 Hz) |
-
-
----
-
 ## **8255AC (Parallel Interface) — Keyboard, Joystick, Audio, Tape Control**
 
 | Function | MZ-800 Mode | MZ-700 Mode | Notes |
@@ -26,7 +17,7 @@ Switching to MZ-700 mode will change several I/O port register mappings.
 
 ---
 
-## **CTC/8253C (Counter-Timer) — Timing and Audio Generation**
+## **CTC/8253C (Timer) — Timing and Audio Generation**
 
 | Function | MZ-800 Mode | MZ-700 Mode | Notes |
 | :--- | :--- | :--- | :--- |
