@@ -59,7 +59,7 @@ MZ-700 mode changes how Bank Switching works.
 
 ## 1) Video memory organization
 
-MZ-700 display mode is character-based: `40 × 25` character cells.
+MZ-700 display mode is character using 40 × 25 character cells. MZ-800 natively supports programmable character graphics unlike regular Sharp MZ-700, so PCG is natively supported on the 800's without expansions.
 
 - Character VRAM: `0xD000`-`0xD7FF`
 - Color/Attribute VRAM: `0xD800`–`0xDFFF`
