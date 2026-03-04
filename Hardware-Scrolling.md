@@ -1,5 +1,5 @@
 # 1) No horizontal scrolling  
-THERE IS **NO SMOOTH HORIZONTAL 1-PIXEL HARDWARE SCROLLING ON SHARP MZ-800** <br>
+THERE IS **NO SMOOTH HORIZONTAL 1-PIXEL PRECISE HARDWARE SCROLLING ON SHARP MZ-800** Not even byte precise.<br>
 Hardware scrolling on the Sharp MZ-800 allows you to only scroll in 8-byte chunks, that is 64-pixels. <br>
 Therefor you **can not use hardware scrolling to achieve horizontal scrolling**. <br>
 There seems to be a lot poor documentation on this saying that horizontal scrolling is possible with the scroll registers, put it bluntly horizontal scrolling is not at all possible using the GDG scroll registers this has to be done on the CPU entirely.
