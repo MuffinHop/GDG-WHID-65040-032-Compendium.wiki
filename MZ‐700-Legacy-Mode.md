@@ -96,7 +96,7 @@ Because these reads occur continuously while the beam is active, VRAM/CG memory 
 The MZ-800 hardware scroll register can not be used in MZ-700 mode! *This is probably due to different multiplexing and address retriaval methods internally.*
 
 ## 4) VRAM Access
-Writes to VRAM should be doneduring HBLANK and VBKLANK, though GDG allows two writes during display period as well,_ it is unknown when exactly but writers **guess** is during border drawing._
+Writes to VRAM should be doneduring HBLANK and VBKLANK, though GDG allows two writes during display period as well,_ it is unknown when exactly but writers guess is during border drawing._
 
 
 # Sources
