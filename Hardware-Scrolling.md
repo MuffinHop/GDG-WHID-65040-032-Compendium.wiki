@@ -10,9 +10,7 @@ Hardware scrolling is a feature of the GDG that allows you to scroll the display
  <br>
 Instead of moving the data data around, you move your reading window.
  <br>
-1. Write to 5 registers
-2. When GDG reads VRAM data it will change it's addressing based off the scroll registers when it is in the target range.
-3. Done!
+When GDG reads VRAM data it will change it's addressing based off the scroll registers when it is in the target range.
 
 
 **Note**: Hardware scrolling is only available in the **MZ-800 graphics modes**, not in the MZ-70 legacy mode. <br>
