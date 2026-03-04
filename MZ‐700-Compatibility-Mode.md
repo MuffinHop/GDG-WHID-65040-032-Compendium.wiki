@@ -6,7 +6,7 @@ Switching to MZ-700 mode will change several I/O port register mappings.
 
 ---
 
-## **8255AC (Parallel Interface) — Keyboard, Joystick, Audio, Tape Control**
+## **8255AC (Parallel Interface) - Keyboard, Joystick, Audio, Tape Control**
 
 | Function | MZ-800 Mode | MZ-700 Mode | Notes |
 | :--- | :--- | :--- | :--- |
@@ -17,7 +17,7 @@ Switching to MZ-700 mode will change several I/O port register mappings.
 
 ---
 
-## **CTC/8253C (Timer) — Timing and Audio Generation**
+## **CTC/8253C (Timer) - Timing and Audio Generation**
 
 | Function | MZ-800 Mode | MZ-700 Mode | Notes |
 | :--- | :--- | :--- | :--- |
