@@ -5,7 +5,7 @@ Therefor you **can not use hardware scrolling to achieve horizontal scrolling**.
 There seems to be a lot poor documentation on this saying that horizontal scrolling is possible with the scroll registers, put it bluntly horizontal scrolling is not at all possible using the GDG scroll registers this has to be done on the CPU entirely.
 ***
 
-# 2) So in theory.
+# 2) Vertical Scrolling
 Hardware scrolling is a feature of the GDG that allows you to scroll the display without copying of VRAM data. Instead of copying graphics in VRAM, you simply tell the GDG to start reading from a different Video RAM address. 
  <br>
 Instead of moving the data data around, you move your reading window.
