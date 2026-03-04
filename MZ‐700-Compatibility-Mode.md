@@ -29,7 +29,7 @@ Switching to MZ-700 mode will change several I/O port register mappings.
 
 ---
 
-# **Memory Bank Control — MZ-700 Mode**
+# **Memory Bank Control - MZ-700 Mode**
 
 MZ-700 mode uses ports 0xE0-0xE6 to control memory bank switching. 
 
