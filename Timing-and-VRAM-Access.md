@@ -54,8 +54,8 @@ Wait states are issued along with the CPU read action both during displaying and
 | VOE | O | Video Output Enable | Active low |
 | VOD0..7 | O | VRAM address signal (multiplexer output) | - |
 | VRWR | O | VRAM write signal | Active low |
-| VA0..7 | I/O | VRAM data bus (standard RAM)| |
-| VC0..7 | I/O | VRAM data bus (optional RAM)| |
+| VA0..7 | - | VRAM data bus (standard RAM)| |
+| VC0..7 | -  | VRAM data bus (optional RAM)| |
 | HBLN | - | Horizontal Retrace aka HBLANK | Active low |
 | CPU.WR | - | CPU read or write | Active low |
 | VRAM.WR | - | Actual VRAM read or write event | Active low |
