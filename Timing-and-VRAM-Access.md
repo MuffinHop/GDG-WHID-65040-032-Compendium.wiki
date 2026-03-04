@@ -4,7 +4,7 @@
 Both GDG and CPU share access to the VRAM through different arbitration methods depending on the video mode:
 
 - **MZ-800 mode**: Uses **cycle-steal** so CPU can access VRAM at any time (display period or blanking), but will be paused with wait states when the GDG needs VRAM for display refresh
-- **MZ-700 mode**: Uses **time-window** so CPU access is only allowed during HBLANK, VBLANK, and two specific write slots during display period
+- **MZ-700 mode**: CPU write and read only allowed during HBLANK, VBLANK, and two specific write slots during display period
 
 VRAM access for the CPU is handled via bitplane latches. When running in 320x200 16 color mode we spend two CPU write periods to write data due to needing to write to bitplanes 2 and 4.
 
