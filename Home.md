@@ -1,1 +1,1 @@
-GDG WHID-65040-032 is a Graphics Display Adapter
+GDG WHID-65040-032 is a Graphics Display Adapter, which contains MZ-700's M60719 display adapter but also a whole other chip with bitplane graphics.
