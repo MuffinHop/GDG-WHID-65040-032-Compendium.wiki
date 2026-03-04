@@ -15,7 +15,7 @@ Instead of moving the data data around, you move your reading window.
 3. Done!
 
 
-**Note**: Hardware scrolling is only available in the **MZ-800 graphics modes**, not in MZ-700 mode. <br>
+**Note**: Hardware scrolling is only available in the **MZ-800 graphics modes**, not in the MZ-70 legacy mode. <br>
 
 # 3) How It Works: The Scroll Registers
 
