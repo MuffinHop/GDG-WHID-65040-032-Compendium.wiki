@@ -70,7 +70,6 @@ In total, there are 312 lines, not interlaced.
 **Clock reference**: 
 - Pixel clock: **~17.734 MHz**
 - Z80 CPU clock: **3.546895 MHz**
-- All cycle counts below are in **pixel clock cycles**, not CPU cycles
 
 ## Horizontal timing (per line)
 
