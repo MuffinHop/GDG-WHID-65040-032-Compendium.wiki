@@ -1,6 +1,51 @@
 The MZ-700 mode is a legacy mode attempting to replicate the behaviour of the M60719 chip found in Sharp MZ-700. 
 MZ-700 mode activates when `DMD = 0x08` is written to port `0xCE`.
 
+
+# How MZ-700 screen mode works
+
+## 1) Video memory organization
+
+MZ-700 display mode is character using 40 × 25 character cells. MZ-800 natively supports programmable character graphics unlike regular Sharp MZ-700, so PCG is natively supported on the 800's without expansions.
+
+- Character VRAM: `0xD000`-`0xD7FF`
+- Color/Attribute VRAM: `0xD800`–`0xDFFF`
+- Character generator window (ROM/PCG RAM mapping): `0xC000`-`0xCFFF`
+
+Each screen cell uses one character byte and one color/attribute byte.
+
+Color attribute:
+| Bit | Use |
+| :--- | :--- |
+| D7 | Used to activate the 2nd character set, PCG |
+| D6 | Green Foreground |
+| D5 | Red Foreground |
+| D4 | Blue Foreground |
+| D3 | Unused |
+| D2 | Green Background |
+| D1 | Red Background |
+| D0 | Blue Background |
+
+## 2) Display fetch operation
+
+During active video, the display controller repeatedly performs a fixed fetch sequence for each visible area:
+
+1. Address phase (row/column)
+2. Character code read
+3. Attribute/color read
+4. Character pattern (CG) read
+5. Load to pixel shifter
+
+Because these reads occur continuously while the beam is active, VRAM/CG memory bandwidth is shared between the video generator and the CPU.
+
+## 3) Scroll behavior note
+
+The MZ-800 hardware scroll register can not be used in MZ-700 mode! *This is probably due to different multiplexing and address retriaval methods internally.*
+
+## 4) VRAM Access
+Writes to VRAM should be doneduring HBLANK and VBKLANK, though GDG allows two writes during display period as well, _it is unknown when exactly but writer's guess is this is allowed once during border drawing and since there's two borders it's rather convenient._
+
+
 # I/O port register mappings
 Switching to MZ-700 mode will change several I/O port register mappings. 
 
@@ -54,50 +99,6 @@ MZ-700 mode changes how Bank Switching works.
 
 
 ---
-
-# How MZ-700 screen mode works
-
-## 1) Video memory organization
-
-MZ-700 display mode is character using 40 × 25 character cells. MZ-800 natively supports programmable character graphics unlike regular Sharp MZ-700, so PCG is natively supported on the 800's without expansions.
-
-- Character VRAM: `0xD000`-`0xD7FF`
-- Color/Attribute VRAM: `0xD800`–`0xDFFF`
-- Character generator window (ROM/PCG RAM mapping): `0xC000`-`0xCFFF`
-
-Each screen cell uses one character byte and one color/attribute byte.
-
-Color attribute:
-| Bit | Use |
-| :--- | :--- |
-| D7 | Used to activate the 2nd character set, PCG |
-| D6 | Green Foreground |
-| D5 | Red Foreground |
-| D4 | Blue Foreground |
-| D3 | Unused |
-| D2 | Green Background |
-| D1 | Red Background |
-| D0 | Blue Background |
-
-## 2) Display fetch operation
-
-During active video, the display controller repeatedly performs a fixed fetch sequence for each visible area:
-
-1. Address phase (row/column)
-2. Character code read
-3. Attribute/color read
-4. Character pattern (CG) read
-5. Load to pixel shifter
-
-Because these reads occur continuously while the beam is active, VRAM/CG memory bandwidth is shared between the video generator and the CPU.
-
-## 3) Scroll behavior note
-
-The MZ-800 hardware scroll register can not be used in MZ-700 mode! *This is probably due to different multiplexing and address retriaval methods internally.*
-
-## 4) VRAM Access
-Writes to VRAM should be doneduring HBLANK and VBKLANK, though GDG allows two writes during display period as well, _it is unknown when exactly but writer's guess is this is allowed once during border drawing and since there's two borders it's rather convenient._
-
 
 # Sources
 - Sharp MZ-700 Personal Computer Owner's Manual
