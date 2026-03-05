@@ -13,6 +13,7 @@ MZ-700 display mode uses 40 × 25 character cells. MZ-800 natively supports prog
 - Character generator window (ROM/PCG RAM mapping): `0xC000`-`0xCFFF`
 
 GDG sees these in its own memory mapping different to the CPU:
+
 0x2000 to 0x2FFF - Character VRAM
 0x3000 to 0x37ff - PCG area
 0x3800 to 0x3fff - Color/Attribute VRAM
