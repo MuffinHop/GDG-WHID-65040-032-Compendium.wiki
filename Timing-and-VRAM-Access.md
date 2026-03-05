@@ -1,8 +1,6 @@
 # VRAM ACCESS 
 ## GDG, CPU and VRAM access
 
-Both GDG and CPU share access to the VRAM through different arbitration methods depending on the video mode:
-
 - **MZ-800 mode**: Uses **cycle-steal** so CPU can access VRAM at any time (display period or blanking), but will be paused with wait states when the GDG needs VRAM for display refresh
 - **MZ-700 mode**: CPU write and read only allowed during HBLANK, VBLANK, and two specific write slots during display period
 
