@@ -4,13 +4,18 @@ MZ-700 mode activates when `DMD = 0x08` is written to port `0xCE`.
 
 # How MZ-700 screen mode works
 
-## 1) Video memory organization
+## 1) How the VRAM is organized 
 
-MZ-700 display mode is character using 40 × 25 character cells. MZ-800 natively supports programmable character graphics unlike regular Sharp MZ-700, so PCG is natively supported on the 800's without expansions.
+MZ-700 display mode uses 40 × 25 character cells. MZ-800 natively supports programmable character graphics unlike regular Sharp MZ-700, so PCG is natively supported on the 800's without expansions.
 
 - Character VRAM: `0xD000`-`0xD7FF`
 - Color/Attribute VRAM: `0xD800`–`0xDFFF`
 - Character generator window (ROM/PCG RAM mapping): `0xC000`-`0xCFFF`
+GDG sees these in its own memory mapping different to the CPU:
+0x2000 to 0x2FFF - Character VRAM
+0x3000 to 0x37ff - PCG area
+0x3800 to 0x3fff - Color/Attribute VRAM
+
 
 Each screen cell uses one character byte and one color/attribute byte.
 
