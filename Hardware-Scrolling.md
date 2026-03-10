@@ -29,7 +29,13 @@ The MZ-800 has 5 scroll control registers at I/O port `0xCF`:
 
 # 4) Code Example - How to Scroll the whole image upwards
 
-```        ld hl, (Shift_Y)
+```asm
+Scroll_SOF_LO = 0x01CF ; Scroll Offset (low byte) 8-bits
+Scroll_SOF_HI = 0x02CF ; Scroll Offset (high byte) 2-bits 
+Scroll_SW = 0x03CF ; Scroll Width (0-127) 7-bits ... ( value & 0x7f ) << 6
+Scroll_SSA = 0x04CF ; Scroll Start Address 7-bits ... ( value & 0x7f ) << 6
+Scroll_SEA = 0x05CF ; Scroll End Address 7-bits ... ( value & 0x7f ) << 6
+        ld hl, (Shift_Y)
         ; add 5
         ld bc, #5 * 3
         add hl, bc
