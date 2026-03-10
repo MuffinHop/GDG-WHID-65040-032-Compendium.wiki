@@ -27,6 +27,46 @@ The MZ-800 has 5 scroll control registers at I/O port `0xCF`:
 | SSA | `0x04CF` | Scroll Start Address | 7 bits |
 | SEA | `0x05CF` | Scroll End Address  | 7 bits |
 
+# 4) Code Example - How to Scroll the whole image upwards
+
+```        ld hl, (Shift_Y)
+        ; add 5
+        ld bc, #5 * 3
+        add hl, bc
+        ld (Shift_Y), hl
+
+        ; Update scroll offset (SOF is valid in 0..999 units)
+        ld hl, (Shift_Y)
+        ld de, #1000
+.sof_mod_1000:
+        or a
+        sbc hl, de
+        jr nc, .sof_mod_1000
+        add hl, de
+
+        ld a, l
+        ld bc, #Scroll_SOF_LO
+        out (c), a
+        ld a, h
+        and #0x03
+        ld bc, #Scroll_SOF_HI
+        out (c), a
+
+        ; SW = SEA - SSA
+        ld bc, #Scroll_SW
+        ld a, #0x7D
+        out (c), a
+
+        ; SSA
+        ld bc, #Scroll_SSA
+        ld a, #0
+        out (c), a
+
+        ; SEA
+        ld bc, #Scroll_SEA
+        ld a, #0x7D
+        out (c), a
+```
 
 ********
 ## References
