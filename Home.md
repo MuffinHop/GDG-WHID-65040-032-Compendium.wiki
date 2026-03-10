@@ -18,6 +18,8 @@ The system supports setting the palette but it has to be set up.
 ![alt](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/bitplanes4.jpg)
 
 ## Setting up Palette
+Since Sharp only displays 4 visible colors chosen from 16 in it's 16kb mode. That mode only needed 4 palette registers. The palette groups allow you to extend this palette in other modes and multiple memory chunks.
+The 4-bit pixel value can be treated as two pieces: one part selects group 0-3, the other selects color 0-3 inside that group. Logically that is the same as a 16-entry palette, but physically it is easier to build as 4 banks of 4.
 ```asm
         ; --- Initialize 16-color palette (IGRB format) ---
         ld hl, #PaletteData
