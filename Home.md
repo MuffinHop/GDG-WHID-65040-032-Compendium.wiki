@@ -16,3 +16,53 @@ The system supports setting the palette but it has to be set up.
 
 ![alt](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/bitplanes5.jpg)
 ![alt](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/bitplanes4.jpg)
+
+## Setting up Palette
+```asm
+        ; --- Initialize 16-color palette (IGRB format) ---
+        ld hl, #PaletteData
+        ld b, #4 ; 4 palette groups
+InitPaletteGroup:
+        ld a, #0b01000000 ; Select palette group command
+        or #4
+        sub b
+        out (0xF0), a              ; Select group (0-3)
+        
+        ld c, #4 ; 4 colors per group
+InitPaletteColor:
+        ld a, (hl)
+        inc hl
+        out (0xF0), a              ; Write color value
+        dec c
+        jr nz, InitPaletteColor
+        djnz InitPaletteGroup
+
+
+; ==============================================================================
+; DATA & VARIABLES
+; ==============================================================================
+PaletteData:
+        ; Group 0 (colors 0-3): Dark colors
+        .db 0b00000000                ; 0: Black
+        .db 0b00010001                ; 1: Blue
+        .db 0b00100010                ; 2: Red
+        .db 0b00110011                ; 3: Magenta
+        
+        ; Group 1 (colors 4-7): Mild bright colors
+        .db 0b00000100                ; 4: Green
+        .db 0b00010101                ; 5: Cyan
+        .db 0b00100110                ; 6: Yellow
+        .db 0b00110111                ; 7: White (grey)
+        
+        ; Group 2 (colors 8-11): Bright colors with intensity bit set
+        .db 0b00001000                ; 8: Bright Black (grey)
+        .db 0b00011001                ; 9: Bright Blue
+        .db 0b00101010                ; 10: Bright Red
+        .db 0b00111011                ; 11: Bright Magenta
+        
+        ; Group 3 (colors 12-15): Deep Bright colors
+        .db 0b00001100                ; 12: Bright Green
+        .db 0b00011101                ; 13: Bright Cyan
+        .db 0b00101110                ; 14: Bright Yellow
+        .db 0b00111111                ; 15: Bright White
+```
