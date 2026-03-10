@@ -62,6 +62,22 @@ Wait states are issued along with the CPU read action both during displaying and
 ![640x200](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/640x200_display_timing.png)
 ![MZ700](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/MZ700_display_timing.png)
 
+# Video Status Register 0xCE 
+There is very little documentation on this register and even Sharp themselves just mentioned that it exists but never explains how it works. But this is my best understanding of it after testing on hardware and checking emulator code. Especially the logic of the Tempo-register is quite unknown from what I see.
+
+| Bit | Use Case |
+| ---: | :--- |
+| 0 | Tempo Register, Rapidly changing. Which chip reads VRAM??? |
+| 1 | 1=MZ-800 mode 2=MZ-700 mode |
+| 2 | Unknown/Nothing? |
+| 3 | Unknown/Nothing? |
+| 4 | 1=VSync Active 0=VSync Not Active |
+| 5 | 1=HSync Active 0=HSync Not Active  |
+| 6 | 1=VBlank Active 0=VBlank Not Active  |
+| 7 | 1=HBlank Active 0=HBlank Not Active  |
+
+
+
 # PAL Video Timing 
 In total, there are 312 lines, not interlaced.
 
