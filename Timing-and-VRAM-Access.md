@@ -62,7 +62,7 @@ Wait states are issued along with the CPU read action both during displaying and
 ![640x200](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/640x200_display_timing.png)
 ![MZ700](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/MZ700_display_timing.png)
 
-# Video Status Register 0xCE 
+# Video Status: Input 0xCE 
 There is very little documentation on this register and even Sharp themselves just mentioned that it exists but never explains how it works. But this is my best understanding of it after testing on hardware and checking emulator code. Especially the logic of the Tempo-register is quite unknown from what I see.
 
 | Bit | Use Case |
