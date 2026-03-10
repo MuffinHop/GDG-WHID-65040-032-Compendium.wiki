@@ -44,25 +44,25 @@ InitPaletteColor:
 ; DATA & VARIABLES
 ; ==============================================================================
 PaletteData:
-        ; Group 0 (colors 0-3): Dark colors
+        ; Group 0 (colors 0-3): 
         .db 0b00000000                ; 0: Black
         .db 0b00010001                ; 1: Blue
         .db 0b00100010                ; 2: Red
         .db 0b00110011                ; 3: Magenta
         
-        ; Group 1 (colors 4-7): Mild bright colors
+        ; Group 1 (colors 4-7): 
         .db 0b00000100                ; 4: Green
         .db 0b00010101                ; 5: Cyan
         .db 0b00100110                ; 6: Yellow
         .db 0b00110111                ; 7: White (grey)
         
-        ; Group 2 (colors 8-11): Bright colors with intensity bit set
+        ; Group 2 (colors 8-11): 
         .db 0b00001000                ; 8: Bright Black (grey)
         .db 0b00011001                ; 9: Bright Blue
         .db 0b00101010                ; 10: Bright Red
         .db 0b00111011                ; 11: Bright Magenta
         
-        ; Group 3 (colors 12-15): Deep Bright colors
+        ; Group 3 (colors 12-15):
         .db 0b00001100                ; 12: Bright Green
         .db 0b00011101                ; 13: Bright Cyan
         .db 0b00101110                ; 14: Bright Yellow
