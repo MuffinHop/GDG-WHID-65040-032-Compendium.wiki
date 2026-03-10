@@ -67,7 +67,7 @@ There is very little documentation on this register and Sharp themselves just me
 
 | Bit | Use Case |
 | ---: | :--- |
-| 0 | Tempo Register, Rapidly changing. Which chip reads VRAM??? |
+| 0 | Tempo Register from 700 mode|
 | 1 | 1=MZ-800 mode 2=MZ-700 mode |
 | 2 | Unknown/Nothing? |
 | 3 | Unknown/Nothing? |
