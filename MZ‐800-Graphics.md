@@ -24,6 +24,26 @@ Only banks I and II are built into the base machine. Banks III and IV require th
 | `640×200 @ 2/B` | 640×200 | 2 | VRAM_III, VRAM_IV | Even byte -> III, odd -> IV |
 | `640×200 @ 4` | 640×200 | 4 | VRAM_I–IV | Planes I and III only per pixel |
 
+
+| DMD bits 2:0 | Mode name | Resolution | Colors | VRAM planes used | Palette behavior | EXVRAM needed | Notes |
+|---|---|---|---|---|---|---|---|
+| 000 | 320x200 @ 4/A | 320x200 | 4 | Plane I + Plane II | 2-bit pixel index maps through PAL0..PAL3 | No | Bank A (internal VRAM) |
+| 001 | 320x200 @ 4/B | 320x200 | 4 | Plane III + Plane IV | 2-bit pixel index maps through PAL0..PAL3 | Yes | Bank B (external VRAM) |
+| 010 | 320x200 @ 16 | 320x200 | 16 | Plane I + II + III + IV | 4-bit index; PALGRP selects one 4-color group remapped by PAL0..PAL3 | Yes for full mode | Main hi-color mode |
+| 011 | 320x200 @ 16 (undocumented) | 320x200 | 16 (quirky) | I/II/III/IV with special mix rules | PALGRP-decode | Yes | One chosen group (PALGRP) is treated specially. For that group only, the machine ignores the bottom 2 bits and forces them to a fixed value. |
+| 100 | 640x200 @ 2/A | 640x200 | 2 | Plane I (even bytes) + Plane II (odd bytes) | 1-bit pixel maps through PAL0 or PAL1 | No | Interleaved even/odd byte fetch |
+| 101 | 640x200 @ 2/B | 640x200 | 2 | Plane III (even) + Plane IV (odd) | 1-bit pixel maps through PAL0 or PAL1 | Yes | Bank B version of 2-color mode |
+| 110 | 640x200 @ 4 | 640x200 | 4 | Even: I+III, Odd: II+IV | 2-bit pixel maps through PAL0..PAL3 | Yes | 4-color wide mode with interleaving |
+| 111 | 640x200 @ 4 (undocumented) | 640x200 | 4 (quirky) | III or IV only, depending on odd/even | PALGRP-decode | Yes | Packed pixels |
+
+DMD3:
+| Bit | Meaning |
+|---|---|
+| 3 | 0 = MZ-800 mode family |
+| 2 | 0 = 320 wide, 1 = 640 wide |
+| 1 | 0 = low-color path, 1 = hi-color path |
+| 0 | A/B bank selector |
+
 ---
 
 # 3. WF Register (Port 0xCC) - Write Latch
