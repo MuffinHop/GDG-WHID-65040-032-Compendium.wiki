@@ -36,7 +36,28 @@ Only banks I and II are built into the base machine. Banks III and IV require th
 | 110 | 640x200 @ 4 | 640x200 | 4 | Even: I+III, Odd: II+IV | 2-bit pixel maps through PAL0..PAL3 | Yes | 4-color wide mode with interleaving |
 | 111 | 640x200 @ 4 (undocumented) | 640x200 | 4 (quirky) | III or IV only, depending on odd/even | PALGRP-decode | Yes | Packed pixels |
 
-DMD3:
+### Mode 011 
+1. A pixel normally has 4 bits in 320x200 16-color mode.
+2. Top 2 bits pick a group (which block of 4 colors).
+3. Bottom 2 bits pick one of the 4 colors inside that group.
+
+In normal mode 010:
+- All 16 color indexes are possible, as expected.
+
+In mode 011:
+- One chosen group (PALGRP) is treated specially.
+- For that group only, the machine ignores the bottom 2 bits and forces them to a fixed value.
+- Result: all 4 colors in that group collapse into one color output.
+- Other groups still behave normally.
+
+### Mode 111
+one source bit is duplicated into both color bits:
+source bit 0 becomes color code 00
+source bit 1 becomes color code 11
+That means, in practice, only two palette codes appear: 0 and 3.
+So even though the mode is listed as 640x200 at 4, it behaves like a 2-color output path most of the time (using PAL0 and PAL3).
+
+## Display Register explanation
 | Bit | Meaning |
 |---|---|
 | 3 | 0 = MZ-800 mode family |
