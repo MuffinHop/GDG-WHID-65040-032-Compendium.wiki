@@ -57,6 +57,8 @@ source bit 1 becomes color code 11
 That means, in practice, only two palette codes appear: 0 and 3.
 So even though the mode is listed as 640x200 at 4, it behaves like a 2-color output path most of the time (using PAL0 and PAL3).
 
+Interestingly however the official modes (100, 101, 110) use symmetrical, clean VRAM fetch paths. However Mode 111 doesn't and is interleaved with Banks A and B. 🤔 
+
 ## Display Register explanation
 | Bit | Meaning |
 |---|---|
