@@ -30,11 +30,11 @@ Only banks I and II are built into the base machine. Banks III and IV require th
 | 000 | 320x200 @ 4/A | 320x200 | 4 | Plane I + Plane II | 2-bit pixel index maps through PAL0..PAL3 | No | Bank A (internal VRAM) |
 | 001 | 320x200 @ 4/B | 320x200 | 4 | Plane III + Plane IV | 2-bit pixel index maps through PAL0..PAL3 | Yes | Bank B (external VRAM) |
 | 010 | 320x200 @ 16 | 320x200 | 16 | Plane I + II + III + IV | 4-bit index; PALGRP selects one 4-color group remapped by PAL0..PAL3 | Yes for full mode | Main hi-color mode |
-| 011 | 320x200 @ 16 (undocumented) | 320x200 | 16 (quirky) | I/II/III/IV with special mix rules | PALGRP-decode | Yes | One chosen group (PALGRP) is treated specially. For that group only, the machine ignores the bottom 2 bits and forces them to a fixed value. |
+| 011 | 320x200 @ 16 (undocumented) | 320x200 | 16 (quirky) | I/II/III/IV with special mix rules | PALGRP-decode | Yes | Explained below |
 | 100 | 640x200 @ 2/A | 640x200 | 2 | Plane I (even bytes) + Plane II (odd bytes) | 1-bit pixel maps through PAL0 or PAL1 | No | Interleaved even/odd byte fetch |
 | 101 | 640x200 @ 2/B | 640x200 | 2 | Plane III (even) + Plane IV (odd) | 1-bit pixel maps through PAL0 or PAL1 | Yes | Bank B version of 2-color mode |
 | 110 | 640x200 @ 4 | 640x200 | 4 | Even: I+III, Odd: II+IV | 2-bit pixel maps through PAL0..PAL3 | Yes | 4-color wide mode with interleaving |
-| 111 | 640x200 @ 4 (undocumented) | 640x200 | 4 (quirky) | III or IV only, depending on odd/even | PALGRP-decode | Yes | Packed pixels |
+| 111 | 640x200 @ 4 (undocumented) | 640x200 | 4 (quirky) | III or IV only, depending on odd/even | PALGRP-decode | Yes | Explained below |
 
 ### Mode 011 
 1. A pixel normally has 4 bits in 320x200 16-color mode.
