@@ -20,13 +20,13 @@ Only banks I and II are built into the base machine. Banks III and IV require th
 | `320×200 @ 4/A` | 320×200 | 4 | VRAM_I, VRAM_II | Bank A only |
 | `320×200 @ 4/B` | 320×200 | 4 | VRAM_III, VRAM_IV | Bank B only (EXVRAM) |
 | `320×200 @ 16` | 320×200 | 16 | VRAM_I–IV | **HICOLOR mode** |
-| `640×200 @ 2/A` | 640×200 | 2 | VRAM_I, VRAM_II | Even byte → I, odd → II |
-| `640×200 @ 2/B` | 640×200 | 2 | VRAM_III, VRAM_IV | Even byte → III, odd → IV |
+| `640×200 @ 2/A` | 640×200 | 2 | VRAM_I, VRAM_II | Even byte -> I, odd -> II |
+| `640×200 @ 2/B` | 640×200 | 2 | VRAM_III, VRAM_IV | Even byte -> III, odd -> IV |
 | `640×200 @ 4` | 640×200 | 4 | VRAM_I–IV | Planes I and III only per pixel |
 
 ---
 
-# 3. WF Register (Port 0xCC) — Write Latch
+# 3. WF Register (Port 0xCC) - Write Latch
 This might be most useful feature of the hardware.
 It is possible apply logical operations to your writes and write to multiple planes at the same time.
 
@@ -36,8 +36,8 @@ It is possible apply logical operations to your writes and write to multiple pla
 |---|---|---|---|---|---|
 |Write Mode|VRAM Bank Select|Plane 3|Plane 2|Plane 1|Plane 0|
 
-- **[4]** — VRAM bank select (0 = bank A, 1 = bank B). Only meaningful in non-HICOLOR REPLACE/PSET modes.
-- **[3:0]** — Plane select bitmask (which plane or planes receive the write)
+- **[4]** - VRAM bank select (0 = bank A, 1 = bank B). Only meaningful in non-HICOLOR REPLACE/PSET modes.
+- **[3:0]** - Plane select bitmask (which plane or planes receive the write)
 
 **Write mode encoding:**
 
@@ -60,7 +60,7 @@ It is possible apply logical operations to your writes and write to multiple pla
 
 When you need to replace what was on this drawing area previously and replace it with the write value.
 
-**PSET** —conditional accumulate:
+**PSET** -conditional accumulate:
 - Selected planes -> `value OR vram` (accumulate, never clear set bits)
 - Non-selected planes -> `~value AND vram` (erase only the bits where value has data)
 
@@ -68,7 +68,7 @@ Best for: Best for setting a specific color at the pixels you're writing to, lea
 
 ---
 
-# 5. RF Register (Port 0xCD) — Read Filter
+# 5. RF Register (Port 0xCD) - Read Filter
 
 Mirrors the WF structure for reads:
 
@@ -82,8 +82,8 @@ Mirrors the WF structure for reads:
 | SINGLE/SEARCH | Not Used | Not Used | Bank select | Plane 3 | Plane 2 | Plane 1 | Plane 0 |
 
 |Write Mode|VRAM Bank Select|Plane 3|Plane 2|Plane 1|Plane 0|
-- **[7]** — `0` = SINGLE read, `1` = SEARCH mode
-- **[3:0]** — Which planes to read from
+- **[7]** - `0` = SINGLE read, `1` = SEARCH mode
+- **[3:0]** - Which planes to read from
 
 **SINGLE read:** Reads the selected plane AND-fold. If you select multiple planes, the result is `plane1 & plane2 & ...`. This lets you test whether a bit is set in all selected planes simultaneously. Reading with no planes selected returns `0xFF`. Reading EXVRAM when absent returns `0xFF` there for we need the Bank select.
 
@@ -93,16 +93,16 @@ Mirrors the WF structure for reads:
 result_bit = (AND of selected planes' bits) AND NOT (OR of non-selected planes' bits)
 ```
 
-In other words: bit N is 1 only when planes in `regRF_PLANE` are all 1 at bit N, and all other available planes are all 0 at bit N — i.e., the pixel exactly matches the indexed color. This lets you scan an entire 8-pixel row for pixels of a specific color in a single `in` instruction, no software bit extraction loop needed.
+In other words: bit N is 1 only when planes in `regRF_PLANE` are all 1 at bit N, and all other available planes are all 0 at bit N - i.e., the pixel exactly matches the indexed color. This lets you scan an entire 8-pixel row for pixels of a specific color in a single `in` instruction, no software bit extraction loop needed.
 
 ---
 
-# 6. 640×200 Mode — Even/Odd Byte Interleaving
+# 6. 640×200 Mode - Even/Odd Byte Interleaving
 
 In 640-pixel-wide modes, the hardware maps a logical VRAM address to two physical bytes by halving the address:
 
 ```
-logical_addr → phy_addr = logical_addr >> 1
-even logical byte → stored in VRAM_I (or VRAM_III)
-odd logical byte  → stored in VRAM_II (or VRAM_IV)
+logical_addr -> phy_addr = logical_addr >> 1
+even logical byte -> stored in VRAM_I (or VRAM_III)
+odd logical byte  -> stored in VRAM_II (or VRAM_IV)
 ```
