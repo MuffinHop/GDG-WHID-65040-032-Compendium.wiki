@@ -52,7 +52,7 @@ It is possible apply logical operations to your writes and write to multiple pla
 
 ---
 
-# 4. REPLACE Mode and PSET Mode
+## REPLACE Mode and PSET Mode
 
 **REPLACE**  absolute write:
 - Selected planes -> write `value`
@@ -68,7 +68,7 @@ Best for: Best for setting a specific color at the pixels you're writing to, lea
 
 ---
 
-# 5. RF Register (Port 0xCD) - Read Filter
+# 4. RF Register (Port 0xCD) - Read Filter
 
 Mirrors the WF structure for reads:
 
@@ -97,7 +97,7 @@ In other words: bit N is 1 only when planes in `regRF_PLANE` are all 1 at bit N,
 
 ---
 
-# 6. 640×200 Mode - Even/Odd Byte Interleaving
+# 5. 640×200 Mode - Even/Odd Byte Interleaving
 
 In 640-pixel-wide modes, the hardware maps a logical VRAM address to two physical bytes by halving the address:
 
