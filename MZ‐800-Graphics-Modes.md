@@ -1,11 +1,108 @@
-# Standard Video Modes - 16 k modes
-## 320 x 200 - 4 color mode 
-## 640 x 200 - 2 color mode
+# 1. VRAM Banks (I–IV)
 
-# Video Memory Expanded Modes - 32 k modes
-## 320 x 200 - 16 color mode 
-## 640 x 200 - 4 color mode
+The MZ-800 has four physical 8KB VRAM banks:
 
-## Undocumented modes
-1. 320 x 200 Broken - This mode isn't really usable for anything.
-2. 640 x 200 Packed pixels - This mode allows 2-bit packed pixels.
+| Bank | Label | Type |
+|---|---|---|
+| VRAM_I | Plane 1 (Blue) | Internal |
+| VRAM_II | Plane 2 (Red) | Internal |
+| VRAM_III | Plane 3 (Green) | External (EXVRAM) |
+| VRAM_IV | Plane 4 (Intensity) | External (EXVRAM) |
+
+Only banks I and II are built into the base machine. Banks III and IV require the optional expansion VRAM daughterboard. If EXVRAM is absent, reads from those banks return `0xFF`.
+
+---
+
+# 2. Screen Modes - Output Port 0xCE
+
+| Mode | Resolution | Colors | Banks Active | Notes |
+|---|---|---|---|---|
+| `320×200 @ 4/A` | 320×200 | 4 | VRAM_I, VRAM_II | Bank A only |
+| `320×200 @ 4/B` | 320×200 | 4 | VRAM_III, VRAM_IV | Bank B only (EXVRAM) |
+| `320×200 @ 16` | 320×200 | 16 | VRAM_I–IV | **HICOLOR mode** |
+| `640×200 @ 2/A` | 640×200 | 2 | VRAM_I, VRAM_II | Even byte → I, odd → II |
+| `640×200 @ 2/B` | 640×200 | 2 | VRAM_III, VRAM_IV | Even byte → III, odd → IV |
+| `640×200 @ 4` | 640×200 | 4 | VRAM_I–IV | Planes I and III only per pixel |
+
+---
+
+# 3. WF Register (Port 0xCC) — Write Latch
+This might be most useful feature of the hardware.
+It is possible apply logical operations to your writes and write to multiple planes at the same time.
+
+**Bit layout:**
+
+| 7  6  5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|
+|Write Mode|VRAM Bank Select|Plane 3|Plane 2|Plane 1|Plane 0|
+
+- **[4]** — VRAM bank select (0 = bank A, 1 = bank B). Only meaningful in non-HICOLOR REPLACE/PSET modes.
+- **[3:0]** — Plane select bitmask (which plane or planes receive the write)
+
+**Write mode encoding:**
+
+| Bits [7:5] in port byte | Internal mode | Operation |
+|---|---|---|
+| `000`  | SINGLE | `vram = value` (direct write to selected planes only) |
+| `001`  | EXOR | `vram = value XOR vram` |
+| `010`  | OR | `vram = value OR vram` |
+| `011`  | RESET/AND | `vram = ~value AND vram` (clears bits in vram where value=1) |
+| `10x`  | REPLACE | Selected planes: `vram = value`; unselected planes: `vram = 0x00` |
+| `11x`  | PSET | Selected planes: `vram = value OR vram`; unselected planes: `vram = ~value AND vram`, therefor only setting a specific color where needed |
+
+---
+
+# 4. REPLACE Mode and PSET Mode
+
+**REPLACE**  absolute write:
+- Selected planes -> write `value`
+- All other available planes -> write `0x00`
+
+When you need to replace what was on this drawing area previously and replace it with the write value.
+
+**PSET** —conditional accumulate:
+- Selected planes -> `value OR vram` (accumulate, never clear set bits)
+- Non-selected planes -> `~value AND vram` (erase only the bits where value has data)
+
+Best for: Best for setting a specific color at the pixels you're writing to, leaves the previous pixels.
+
+---
+
+# 5. RF Register (Port 0xCD) — Read Filter
+
+Mirrors the WF structure for reads:
+
+```
+ 7   6   5   4   3   2   1   0
+[SR][NC][NC][VB][IV][III][II][I ]
+```
+
+| 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SINGLE/SEARCH | Not Used | Not Used | Bank select | Plane 3 | Plane 2 | Plane 1 | Plane 0 |
+
+|Write Mode|VRAM Bank Select|Plane 3|Plane 2|Plane 1|Plane 0|
+- **[7]** — `0` = SINGLE read, `1` = SEARCH mode
+- **[3:0]** — Which planes to read from
+
+**SINGLE read:** Reads the selected plane AND-fold. If you select multiple planes, the result is `plane1 & plane2 & ...`. This lets you test whether a bit is set in all selected planes simultaneously. Reading with no planes selected returns `0xFF`. Reading EXVRAM when absent returns `0xFF` there for we need the Bank select.
+
+**SEARCH mode:** Hardware-accelerated color matching. With SEARCH=1, a read returns a byte where each **bit** = 1 if the pixel at that column position matches the color pattern defined by the selected planes. The logic:
+
+```
+result_bit = (AND of selected planes' bits) AND NOT (OR of non-selected planes' bits)
+```
+
+In other words: bit N is 1 only when planes in `regRF_PLANE` are all 1 at bit N, and all other available planes are all 0 at bit N — i.e., the pixel exactly matches the indexed color. This lets you scan an entire 8-pixel row for pixels of a specific color in a single `in` instruction, no software bit extraction loop needed.
+
+---
+
+# 6. 640×200 Mode — Even/Odd Byte Interleaving
+
+In 640-pixel-wide modes, the hardware maps a logical VRAM address to two physical bytes by halving the address:
+
+```
+logical_addr → phy_addr = logical_addr >> 1
+even logical byte → stored in VRAM_I (or VRAM_III)
+odd logical byte  → stored in VRAM_II (or VRAM_IV)
+```
