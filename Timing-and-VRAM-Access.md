@@ -93,7 +93,7 @@ In total, there are 312 lines, not interlaced.
 | Active graphics | 640 | ~128 | Main pixel area |
 | Right border | 134 | ~26.8 | Visible border area |
 | Pre-next-line interval | 22 | ~4.4 | Interval before next line sync |
-| **Total line period** | **1136** |  **227** | `80 + 106 + 154 + 640 + 134 + 22` |
+| **Total line period** | **1136** |  **227.2** | `80 + 106 + 154 + 640 + 134 + 22` |
 
 Derived visible width (including borders):
 
