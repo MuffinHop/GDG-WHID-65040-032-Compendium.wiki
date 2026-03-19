@@ -1,1 +1,2 @@
-TODO Example on Framebuffering
+_Framebuffering can be done with just 16kb, but then you are limited to only 2-colors in 320x200._
+_For optimal solution recommending the full 32kb. I will also be presenting ideas for 16-color mode framebuffering._
