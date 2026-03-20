@@ -16,7 +16,7 @@
 | **0xE6** | EXROM off at `0xD000 - 0x7FFF` |
 
 (NOTE) In case of 320x200 mode, contents of 0x8000 to 0x9FFF are transferred instead, and those after 0xA000 are DRAM.
-0xE4 state is what after Hard RESET the computer will default to.
+0xE4 state is what after Hard RESET the computer will default to. <br>
 ## **Input Port Bank Switches**
 
 | Input Port | Function |
