@@ -14,6 +14,7 @@
 | **0xE4** | `0x0000`-`0x1FFF` to Monitor ROM<br>`0x1000`-`0x1FFF` CGROM<br>`0x2000`-`0x7FFF` DRAM<br>`0x8000`-`0xBFFF` to VRAM(NOTE)<br>`0xE000`-`0xFFFF` to Monitor ROM |
 | **0xE5** | EXROM on at `0xD000 - 0x7FFF` |
 | **0xE6** | EXROM off at `0xD000 - 0x7FFF` |
+
 (NOTE) In case of 320x200 mode, contents of 0x8000 to 0x9FFF are transferred instead, and those after 0xA000 are DRAM.
 0xE4 state is what after Hard RESET the computer will default to.
 ## **Input Port Bank Switches**
@@ -22,4 +23,5 @@
 | :--- | :--- |
 | **0xE0** | VRAM at 0x8000 to 0xCFFF (NOTE) |
 | **0xE1** | VRAM off, back to DRAM |
+
 (NOTE) In case of 320x200 mode, contents of 0x8000 to 0x9FFF are transferred instead, and those after 0xA000 are DRAM.
