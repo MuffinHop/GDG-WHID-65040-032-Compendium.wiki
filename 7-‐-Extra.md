@@ -1,4 +1,7 @@
 Potentially important info here. <br>
-**ROM** - 16 kb 1x EPROM 27128, at `300 ns` <br>
-**DRAM** - 64 kb 8x RAM 4164, at `30 ns` <br>
-**VRAM** - Up to 32 kb 4x RAM 4416, at `120 ns` <br>
+**ROM** <br>
+16 kb 1x EPROM 27128, at `300 ns` <br>
+**DRAM** <br>
+64 kb 8x RAM 4164, at `30 ns` <br>
+**VRAM** <br>
+Up to 32 kb 4x RAM 4416, at `120 ns` <br>
