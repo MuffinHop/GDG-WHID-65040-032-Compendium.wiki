@@ -8,7 +8,7 @@ VRAM access for the CPU is handled via bitplane latches. When running in 320x200
 
 ## CPU wait states and timing
 
-![320x200, with 16 colors timings as an example](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/16color_display_timings.png)
+![320x200, with 16 colors timings as an example](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/pictures/16color_display_timings.png)
 *One VRAS is 451ns, which is approx 1.6 CPU cycles*
 
 ### When the CPU is paused (MZ-800 mode)
@@ -41,7 +41,7 @@ Wait states are issued along with the CPU read action both during displaying and
 - **MZ-800 mode**: CPU reads can occur during display period using cycle-steal arbitration; wait states are always issued to synchronize with GDG VRAM access cycles (typically ~1.6 CPU cycles per access)
 - **MZ-700 mode**: CPU reads are restricted to HBLANK/VBLANK periods only; read operations requested during display are deferred and pushed to happen during flyback windows
 
-![During Flyback, VRAM Read can cause a /WAIT on the CPU](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/WAIT_on_Flyback.png)
+![During Flyback, VRAM Read can cause a /WAIT on the CPU](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/pictures/WAIT_on_Flyback.png)
 
 *In MZ-700 mode, write and read operations are pushed to happen later during flyback periods*
 
@@ -58,9 +58,9 @@ Wait states are issued along with the CPU read action both during displaying and
 | CPU.WR | - | CPU read or write | Active low |
 | VRAM.WR | - | Actual VRAM read or write event | Active low |
 
-![320x200](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/320x200_display_timing.png)
-![640x200](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/640x200_display_timing.png)
-![MZ700](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/MZ700_display_timing.png)
+![320x200](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/pictures/320x200_display_timing.png)
+![640x200](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/pictures/640x200_display_timing.png)
+![MZ700](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/pictures/MZ700_display_timing.png)
 
 # Video Status: Input 0xCE 
 | Bit | Use Case |
