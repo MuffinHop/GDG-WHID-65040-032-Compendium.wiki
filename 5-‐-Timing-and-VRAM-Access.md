@@ -1,5 +1,9 @@
 # VRAM ACCESS 
 ## GDG, CPU and VRAM access
+The GDG-chip has exclusive access to VRAM, however the GDG has a buffer that replicates direct RAM access. The chip operates in two access cycles, 1) in Display cycles, and 2) CPU cycles, these cycles are 451 ns long.
+
+Basically when the CPU sends a regular read/write data and address signal to the GDG, it will buffer a single 8-bit data request to the specific address in VRAM. The GDG will share every other 451 ns access to VRAM to the CPU via latches and an 8-bit buffer. If the CPU requests a read when the GDG needs the VRAM for itself, which is every other 451 ns, the CPU will receive a \WAIT-signal, which will cause the CPU to stop all execution of all instructions, until the GDG will allow the CPU to access the VRAM-buffer again thus dropping the /WAIT-signal and CPU can continue as normal. If the CPU sends an 8-bit write, the GDG will simply buffer it and store it into VRAM after it has finished it's own operations during it's own Display operation cycle, no /WAIT-signal needed since no, Z80 instruction will be fast enough to not fill the buffer too quickly. Even a Stack Push, shouldn't cause an issue due to at normal Z80 operating frequency the buffer will be always ready for new data on time (5 cycles per byte).
+
 
 - **MZ-800 mode**: Uses **cycle-steal** so CPU can access VRAM at any time (display period or blanking), but will be paused with wait states when the GDG needs VRAM for display refresh
 - **MZ-700 mode**: CPU write and read only allowed during HBLANK, VBLANK, and two specific write slots during display period
@@ -22,14 +26,6 @@ In MZ-800 mode, the CPU is paused via `/WAIT` signal insertion in these situatio
 3. **VRAM writes (indirect)**: Writes use a one-byte buffer in the GDG, so the CPU doesn't wait immediately. However, the actual VRAM write is performed later by the GDG using write latches, typically aligned with the GDG's alternating access slots during display period. 
 
 **Timing**: One VRAM access cycle (VRAS) approx 451ns ≈ **1.6 CPU cycles**, so typical wait is 1-2 CPU cycles per VRAM access conflict.
-
-### Stack operations (PUSH/POP) in VRAM
-
-**POP (reads from stack)**: Will cause wait states in MZ-800 mode (~1.6 CPU cycles per byte read) since reads trigger `/WAIT` signal immediately.
-
-**PUSH (writes to stack)**: 
-Low byte written to VRAM (CPU write to VRAM) -> 1.6 cycles (GDG read/write to VRAM) -> High byte written to VRAM (CPU write to VRAM)
-This makes stack-based operations to VRAM slightly slower than regular RAM operations. 
 
 ### Write (1) - Buffered operation
 • As there is a one-byte buffer in the GDG, write to the VRAM from the CPU is carried out through the buffer. The CPU writes to the buffer without immediate wait states. But, actual write to the VRAM is done by the GDG with write latches, this usually aligns with GDG flip-flopping VRAM access during display period. 
