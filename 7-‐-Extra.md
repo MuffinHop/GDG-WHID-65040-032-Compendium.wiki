@@ -1,4 +1,4 @@
-Potentially important info here. <br>
+Potentially important info here. <br> <br>
 **ROM** <br>
 16 kb 1x EPROM 27128, at `300 ns` <br> <br>
 **DRAM** <br>
