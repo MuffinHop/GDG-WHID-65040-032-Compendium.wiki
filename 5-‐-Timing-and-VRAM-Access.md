@@ -7,7 +7,7 @@ The chip operates in two access cycles,
 
 When the CPU sends a regular read/write data and address signal to the GDG, it will buffer a single 8-bit data request to the specific address in VRAM. The GDG will share every other 451 ns access to VRAM to the CPU via latches and an 8-bit buffer. 
 
-If the CPU requests a read when the GDG needs the VRAM for itself, which is every other 451 ns, the CPU will receive a \WAIT-signal, which will cause the CPU to stop all execution of all instructions, until the GDG will allow the CPU to access the VRAM-buffer again thus dropping the /WAIT-signal and CPU can continue as normal. 
+If the CPU requests a read when the GDG needs the VRAM for itself, which is every other 451 ns, the CPU will receive a /WAIT-signal, which will cause the CPU to stop all execution of all instructions, until the GDG will allow the CPU to access the VRAM-buffer again thus dropping the /WAIT-signal and CPU can continue as normal. 
 
 If the CPU sends a write, the GDG will simply buffer it and store it into VRAM after it has finished it's own operations during it's own Display operation cycle, no /WAIT-signal needed since no Z80 instruction will be fast enough to not fill the buffer too quickly, even a Stack Push shouldn't cause an issue due to at normal Z80 operating frequency the buffer will be always ready for new data on time. 451 ns is approximately 1.6 cycles on Z80, and even worst case of 3.2 cycles, the Z80 should not see this affect it's operations.
 
