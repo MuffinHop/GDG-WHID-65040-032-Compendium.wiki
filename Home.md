@@ -2,7 +2,7 @@ GDG WHID-65040-032 is a Graphics Display Adapter, which contains MZ-700's M60719
 # Planar Bitplane Graphics 
 ## What a pain for the Z80
 The Z80 CPU found in the MZ-800 isn't well suited for handling true bitplane graphics.
-Bitplane graphics are better known from the 16 and 32-bit systems of the time like Amiga and Atari ST. Also later Sharp MZ systems like the MZ-1500 and 2500 used bitplanes but with the character graphics which made them more usable compared to how the bitplane graphics are organised in the MZ-800.
+Bitplane graphics are better known from the 16 and 32-bit systems of the time like Amiga and Atari ST. Also later Sharp MZ systems like the MZ-1500 and 2500 used bitplanes but with the character graphics which made them more acessible compared to how the bitplane graphics are organised in the MZ-800.
 ## How does it work
 ![How Bitplanes work](https://github.com/MuffinHop/GDG-WHID-65040-032-Compendium/blob/main/pictures/bitplanes0.png)
 
