@@ -17,7 +17,7 @@ If the GDG wraps the counter rather than resetting, switching from PAL to NTSC a
 NTSC has only ~31 top border lines vs PAL's ~56. 
 During PAL's top border (lines ~31–56), switch to NTSC. The counter is past NTSC's top border threshold, therefor the GDG thinks it's in active display and starts drawing VRAM.
 
-## Code Theory
+## Code
 ```asm
 ;;; ===================================================================
 ;;; MZ-800 OVERSCAN VIA PAL/NTSC TIMING SWITCH (port 0xCF, reg 0x07)
