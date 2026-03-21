@@ -1,5 +1,5 @@
 This is still hypothetical. Basically the PAL and NTSC border timings are different **both** vertically and horizontally, we should be able to overscan. 
-
+If you release a demo before me about this, please greet Ivory Labs proper. :)
 # Theory
 Since Sharp MZ-800 only released in PAL regions I will only write this to function in PAL.
 
