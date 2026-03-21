@@ -81,7 +81,7 @@ left_overscan:
         ld a, #VAL_PAL
         out (c), a              ; start in PAL mode
 
-        ; sync to HBLANK here
+        ; sync to HSYNC here
 
         ld d, #200
 .line:
