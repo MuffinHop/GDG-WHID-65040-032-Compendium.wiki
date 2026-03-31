@@ -128,13 +128,13 @@ In total, there are 262 lines, not interlaced.
 
 | Phase | Pixel Clocks | CPU Clocks |  Notes |
 | :--- | ---: | ---: | :--- |
-| H_SYNC pulse | 64 | ~16 | Sync pulse at start of line timing sequence |
-| Pre-sync interval | 74 |  ~18 | Interval before visible border starts |
-| Left border | 58 |  ~14 | Visible border area |
-| Active graphics | 640 | ~158.5 | Main pixel area (same as PAL) |
-| Right border | 54 | ~13 | Visible border area |
+| H_SYNC pulse | 64 | 16 | Sync pulse at start of line timing sequence |
+| Pre-sync interval | 74 |  18.5 | Interval before visible border starts |
+| Left border | 58 |  14.5 | Visible border area |
+| Active graphics | 640 | 160 | Main pixel area (same as PAL) |
+| Right border | 54 | 13.5 | Visible border area |
 | Pre-next-line interval | 22 | ~5.5 | Interval before next line sync |
-| **Total line period** | **912** | **226** | `64 + 74 + 58 + 640 + 54 + 22` |
+| **Total line period** | **912** | **228** | ` 64+74+58+640+54+22` |
 
 Derived visible width (including borders):
 
