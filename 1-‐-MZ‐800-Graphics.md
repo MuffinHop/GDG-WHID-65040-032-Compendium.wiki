@@ -17,12 +17,12 @@ Only banks I and II are built into the base machine. Banks III and IV require th
 
 | Mode | Resolution | Colors | Banks Active | Notes |
 |---|---|---|---|---|
-| `320×200 @ 4/A` | 320×200 | 4 | VRAM_I, VRAM_II | Bank A only |
-| `320×200 @ 4/B` | 320×200 | 4 | VRAM_III, VRAM_IV | Bank B only (EXVRAM) |
-| `320×200 @ 16` | 320×200 | 16 | VRAM_I–IV | - |
-| `640×200 @ 2/A` | 640×200 | 2 | VRAM_I, VRAM_II | Even byte -> I, odd -> II |
-| `640×200 @ 2/B` | 640×200 | 2 | VRAM_III, VRAM_IV | Even byte -> III, odd -> IV |
-| `640×200 @ 4` | 640×200 | 4 | VRAM_I–IV | Planes I and III only per pixel |
+| `320×200 @ 4/A` | 320×200 | 4 | VRAM I, VRAM II | Bank A only |
+| `320×200 @ 4/B` | 320×200 | 4 | VRAM III, VRAM IV | Bank B only (EXVRAM) |
+| `320×200 @ 16` | 320×200 | 16 | VRAM I-IV | - |
+| `640×200 @ 2/A` | 640×200 | 2 | VRAM I, VRAM II | Even byte -> I, odd -> II |
+| `640×200 @ 2/B` | 640×200 | 2 | VRAM III, VRAM IV | Even byte -> III, odd -> IV |
+| `640×200 @ 4` | 640×200 | 4 | VRAM I–IV | Planes I and III only per pixel |
 
 
 | DMD bits 2:0 | Mode name | Resolution | Colors | VRAM planes used | Palette behavior | EXVRAM needed | Notes |
